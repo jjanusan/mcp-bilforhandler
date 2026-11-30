@@ -7,7 +7,7 @@ klienten utfører kallene mot MCP-serveren.
 
 Krever en API-nøkkel:
     export ANTHROPIC_API_KEY=...
-    python client/chat_client.py
+    python client/chat_claude.py
 """
 
 import asyncio
