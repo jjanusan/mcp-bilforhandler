@@ -8,7 +8,7 @@ spørsmål, og ingen data forlater forhandlerens maskin.
 
 - **Server:** Python, pandas og det offisielle MCP-biblioteket (`mcp`)
 - **Kjøring:** Docker, startes med `docker compose up`
-- **Klienter:** en demo-klient uten språkmodell, og en chat-klient mot lokal modell
+- **Klienter:** en demo-klient uten språkmodell, en chat-klient mot lokal modell og en chat-klient mot Claude
 - **Ekstraoppgave:** Exploratory Data Analysis i `eda/eda.ipynb`
 
 ## Kom i gang
@@ -59,8 +59,16 @@ python client/chat_local.py
 Modellen velger selv hvilke verktøy den vil bruke, og hvert kall til MCP-serveren skrives ut.
 En annen modell velges med miljøvariabelen `OLLAMA_MODEL`.
 
-**Status:** serveren i Docker og demo-klienten er testet. `chat_local.py` er testet med en simulert
-modell, men ikke mot en ekte lokal modell.
+**Chat med Claude.** Et alternativ til lokal modell. Krever en egen API-nøkkel fra Anthropic,
+og spørsmål og verktøysvar sendes da til Anthropic:
+
+```bash
+export ANTHROPIC_API_KEY="din-nøkkel"   # Windows: $env:ANTHROPIC_API_KEY = "din-nøkkel"
+python client/chat_claude.py
+```
+
+**Status:** serveren i Docker og demo-klienten er testet. `chat_local.py` er testet med `qwen3:4b`
+og `chat_claude.py` med Claude, begge med enkle spørsmål på en Mac.
 
 ## Hvorfor lokal modell?
 
@@ -95,6 +103,7 @@ Regresjonen brukes i verktøyet `better_than_expected`, som finner biler som er 
 server/server.py          MCP-serveren og verktøyene
 client/demo_client.py     klient uten språkmodell
 client/chat_local.py      chat med lokal modell (Ollama)
+client/chat_claude.py     chat med Claude (krever API-nøkkel)
 data/Automobile.csv       datasettet (fra Kaggle)
 eda/eda.ipynb             dataanalysen
 Dockerfile, compose.yaml  kjøring i Docker
@@ -105,7 +114,6 @@ requirements-dev.txt      pakker for klientene og EDA
 ## Valg og begrensninger
 
 - **HTTP i stedet for stdio:** serveren kjører som en egen tjeneste i Docker.
-- **Ingen autentisering:** serveren er ment for lokal bruk.
 - **Regresjonen er beskrivende, ikke kausal.** Den mangler drivstofftype, så dieselbiler kommer godt ut.
 - **Dataene er over 40 år gamle.** Løsningen viser metoden, ikke et ferdig salgsverktøy.
 - **Videre arbeid:** teste flere lokale modeller, standardisere merkenavn, automatiske tester og autentisering.
